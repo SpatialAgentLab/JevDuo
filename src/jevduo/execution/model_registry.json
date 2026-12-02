@@ -1,0 +1,27 @@
+{
+  "default": "k3.1-pro",
+  "apis": {
+    "k3.1-pro": {
+      "base_url": "http://100.103.250.129:8080/v1",
+      "model": "k3.1-pro",
+      "api_key_env": "JEVDUO_KIMI_API_KEY",
+      "max_tokens": 65536,
+      "max_retries": 0,
+      "timeout_seconds": 600,
+      "stream": false,
+      "reasoning_effort": null,
+      "direct_api": true
+    },
+    "MiniMax-M3.1-Flash": {
+      "base_url": "http://100.103.250.129:8080/v1",
+      "model": "MiniMax-M3.1-Flash",
+      "api_key_env": "JEVDUO_MINIMAX_API_KEY",
+      "max_tokens": 65536,
+      "max_retries": 0,
+      "timeout_seconds": 600,
+      "stream": false,
+      "reasoning_effort": "max",
+      "direct_api": true
+    }
+  }
+}

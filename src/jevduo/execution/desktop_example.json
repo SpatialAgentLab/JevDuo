@@ -1,0 +1,95 @@
+{
+  "model": {
+    "name": "k3.1-pro"
+  },
+  "harness": {
+    "name": "jevduo",
+    "max_steps": 20,
+    "max_wall_seconds": 10800,
+    "execution": {
+      "no_tool_call_attempts": 1,
+      "model_response_recovery": true
+    },
+    "context_management": {
+      "mode": false
+    },
+    "evaluation": {
+      "enabled": false
+    },
+    "observation": {
+      "a11y_enabled": false,
+      "primary_screen_only": true
+    },
+    "prompt": {
+      "history_window_rounds": 100,
+      "screenshot_window_images": 3,
+      "include_initial_observation_image": true,
+      "include_subsequent_observation_images": true
+    },
+    "coordinate": {
+      "input_space": "image_pixels",
+      "clamp_to_bounds": true
+    },
+    "desktop": {
+      "backend": "osworld",
+      "command_timeout_seconds": 300,
+      "screenshot_timeout_seconds": 30,
+      "retry_times": 3,
+      "retry_interval_seconds": 3
+    },
+    "orchestration": {
+      "fast_router": {
+        "enabled": false
+      },
+      "min_subagent_steps": 30,
+      "max_cycles": 20,
+      "subagent_steps_per_cycle": 50,
+      "model_timeout_retries": 2,
+      "max_model_calls": 1300,
+      "max_tool_calls": 1000,
+      "max_seconds": 10800,
+      "subagents": {
+        "general": {
+          "enabled": true,
+          "mode": "hybrid"
+        },
+        "gui_jev": {
+          "enabled": true,
+          "trajectory": {
+            "enabled": true,
+            "screenshots": true
+          },
+          "decision": {
+            "backend": "typesafe"
+          },
+          "launch_args": {
+            "google-chrome.desktop": [
+              "--force-renderer-accessibility"
+            ]
+          },
+          "desktop": {
+            "binary": "/opt/jev/agent-desktop/bin/agent-desktop",
+            "headed": true,
+            "clipboard_text": true
+          },
+          "options": {
+            "replan_safe_failures": true,
+            "reconcile_observed_popups": true,
+            "text_replans": 2,
+            "replan_changed_text_targets": true,
+            "allow_infeasible": true,
+            "follow_owned_dialogs": false,
+            "review_goal_scope": true,
+            "follow_application_windows": true,
+            "remember_closed_windows": true,
+            "replan_no_effect": true,
+            "verify_terminal": true,
+            "startup_observation_retries": 3
+          }
+        }
+      }
+    },
+    "evaluation_reserve_seconds": 600,
+    "inactivity_timeout_seconds": 720
+  }
+}

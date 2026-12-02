@@ -1,0 +1,10 @@
+JevDuo Harness
+Copyright 2026 JevDuo contributors.
+
+This source distribution is licensed under the Apache License, Version 2.0.
+Runtime, protocol, context-management and desktop integration components have
+been adapted for the standalone JevDuo distribution. Modifications include
+the package layout, runtime namespace, orchestration and execution interfaces.
+
+Third-party dependencies retain their own licenses and notices. Refer to
+src/jevduo/resources/licenses/THIRD_PARTY_NOTICES.md for the included notices.

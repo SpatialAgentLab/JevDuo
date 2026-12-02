@@ -1,0 +1,8 @@
+JevDuo runtime components
+Copyright 2026 JevDuo contributors.
+
+These runtime, protocol and context-management components have been adapted
+for the standalone JevDuo distribution under the Apache License, Version 2.0.
+See UPSTREAM_LICENSE for the license text.
+
+Third-party dependencies, including NexAU, retain their own licenses and notices.

@@ -1,0 +1,19 @@
+# See README.md and docs/HARNESS_PROTOCOL.md. Set JEVDUO_MODEL and OPENAI_API_KEY.
+name: JevDuoDesktop
+llm_config:
+  model: ${env.JEVDUO_MODEL}
+  base_url: https://api.openai.com/v1
+  api_key: ${env.OPENAI_API_KEY}
+  api_type: openai_chat_completion
+  max_tokens: 4096
+  max_context_tokens: 128000
+  max_retries: 3
+  timeout: 120
+max_iterations: 1
+mcp_servers:
+- name: DesktopNativeDataExecutor
+  model_visible: false
+  type: in-memory
+- name: DesktopNativeActionExecutor
+  model_visible: true
+  type: in-memory

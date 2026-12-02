@@ -1,0 +1,34 @@
+{
+  "source_revision": "cf264a7",
+  "source_branch": "master",
+  "upstream_fork_point": "7069e43",
+  "router_enabled": false,
+  "context_management": "off",
+  "user_simulator_enabled": false,
+  "scenarios": [
+    "general",
+    "gui_jev",
+    "phases",
+    "lost_response",
+    "model_timeout",
+    "tool_error"
+  ],
+  "entry": "launch.run_agent -> task_run.py -> JevDuoApplication.run_query",
+  "test_overrides": [
+    "loopback model and desktop endpoints",
+    "fixture credentials and model names",
+    "scripted /vm/agent-desktop executable",
+    "reduced cycle, time, model and tool budgets"
+  ],
+  "normalization": [
+    "nested JSON decoded structurally",
+    "observation_id, attempt_id and cycle_id mapped consistently including references",
+    "disposable artifact root and loopback endpoint",
+    "seconds_left and elapsed_seconds samples",
+    "General guest wrapper live timeout compared with 0.5 second absolute tolerance"
+  ],
+  "limitations": [
+    "scripted model responses and desktop; no VM, hosted model or official scoring",
+    "no crash, cancellation or resume acceptance yet"
+  ]
+}

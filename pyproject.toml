@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jevduo"
+version = "0.3.0.dev0"
+description = "Desktop agent Harness with a versioned Request/Progress/Result interface"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = [
+    "cua-contracts==0.1.0.dev0",
+  "pydantic>=2.7", "PyYAML>=6.0", "jinja2>=3.1", "Pillow>=13.0",
+  "fastmcp>=4.1,<5", "mcp>=2,<3", "requests>=2.31", "httpx>=0.28",
+  "websockets>=12.0", "psutil>=6.0",
+  "nexau @ git+https://github.com/hzhua/nexau.git@28511d9f0362191a6c378fd441b2be55309a9e32",
+  "ag-ui-protocol==0.1.17",
+]
+
+[project.scripts]
+jevduo = "jevduo.execution.__main__:main"
+
+[project.entry-points."jevduo.runtime_shared.desktop_bridges"]
+root_desktop_mcp = "jevduo.runtime.mcp.shared_bridge_plugin:register"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+native = ["pyautogui>=0.9.54", "mss>=9.0.1", "pywinctl>=0.4.1"]
+
+[tool.setuptools.package-data]
+"jevduo.reporting" = ["*.html"]
+"jevduo.execution" = ["model_registry.json", "desktop_example.json"]
+
+"jevduo.resources.config" = ["*.yaml"]
+"jevduo.resources" = ["licenses/*"]
+"jevduo.agents.desktop.prompt" = ["templates/*.j2", "templates/*.yaml"]
+"jevduo.agentinfra.context.summary" = ["templates/*.j2"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Migrated prompt and evidence literals retain their original text.
+"src/jevduo/subagents/general/subagent.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/applications.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/jev_desktop/actions.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/jev_desktop/goal_scope.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/jev_desktop/loop.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/jev_desktop/policy.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/jev_desktop/progress.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/jev_desktop/selection.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/jev_desktop/selection_recovery.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/jev_desktop/text_request.py" = ["E501"]
+"src/jevduo/subagents/gui_jev/subagent.py" = ["E501"]
+"src/jevduo/subagents/user/subagent.py" = ["E501"]
+"src/jevduo/agentinfra/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/agentkernel/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/agentkit/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/agents/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/app/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/core/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/platforms/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/resources/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/runtime/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/transport/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo_protocol/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo_runtime_shared/**" = ["E", "F", "I", "UP", "B"]
+"src/jevduo/policy_invocation.py" = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.uv]
+required-version = ">=0.13.6"

@@ -1,0 +1,10 @@
+{
+  "completed": ["DONE", "done"],
+  "failed": ["FAIL", "fail"],
+  "max_steps": [null, "max_steps"],
+  "budget_exhausted": [null, "orchestration_budget_exhausted"],
+  "wall_time_limit": [null, "wall_time_limit"],
+  "cancelled": ["error", "cancelled"],
+  "runtime_error": ["error", "runtime_error"],
+  "no_terminal": [null, "no_terminal"]
+}
