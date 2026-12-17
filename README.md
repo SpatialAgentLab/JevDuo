@@ -5,12 +5,12 @@
 <p align="center"><strong>JEV 驱动的开源计算机操作 Harness</strong></p>
 
 <p align="center">
-  <a href="https://xxxyxun.github.io/jevduo/">项目主页</a> ·
-  <a href="https://xxxyxun.github.io/jevduo/#film">演示影片</a> ·
-  <a href="https://xxxyxun.github.io/jevduo/downloads/JevDuo-v16-4K.mp4">下载 4K 影片</a>
+  <a href="https://spatialagentlab.github.io/JevDuo/">项目主页</a> ·
+  <a href="https://spatialagentlab.github.io/JevDuo/#film">演示影片</a> ·
+  <a href="https://spatialagentlab.github.io/JevDuo/assets/demo.mp4">下载 1080p 影片</a>
 </p>
 
-https://github.com/user-attachments/assets/f48203cb-eb2b-496e-8020-83c1ffbf7838
+[![播放 JevDuo 工作流演示（60 秒）](https://spatialagentlab.github.io/JevDuo/assets/poster.jpg)](https://spatialagentlab.github.io/JevDuo/#film)
 
 ## 仓库定位与三仓分工
 
