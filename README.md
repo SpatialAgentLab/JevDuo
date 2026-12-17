@@ -10,7 +10,7 @@
   <a href="https://spatialagentlab.github.io/JevDuo/assets/demo.mp4">下载 1080p 影片</a>
 </p>
 
-[![播放 JevDuo 工作流演示（60 秒）](https://spatialagentlab.github.io/JevDuo/assets/poster.jpg)](https://spatialagentlab.github.io/JevDuo/assets/demo.mp4)
+https://github.com/user-attachments/assets/5f6cb4d4-ed4d-4c56-85c1-715a83ca57d7
 
 ## 仓库定位与三仓分工
 
